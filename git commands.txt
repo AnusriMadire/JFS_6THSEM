@@ -3,3 +3,10 @@
 3.git commit -m "git commands"
 4.git remote add origin <url>
 5.git push origin main
+---------------------------------------------------
+if you want to add any files in the current folder then you need to follow this steps
+
+1. git status
+2. git add.
+3. git commit -m "changes in commands"
+4. git push orgin master
