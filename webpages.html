@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Programming Language Inventors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        #container {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        /* Oval Image */
+        #inventorImage {
+            width: 250px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid black;
+        }
+
+        /* Thin border rectangle box */
+        #infoBox {
+            border: 1px solid black;
+            padding: 15px;
+            width: 60%;
+            min-height: 300px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Programming Language Inventors</h1>
+
+<h3>Select a Programming Language Inventor:</h3>
+
+<select id="inventorSelect" onchange="showInventor()">
+    <option value="">-- Select Inventor --</option>
+    <option value="dennis">Dennis Ritchie (C Language)</option>
+    <option value="james">James Gosling (Java)</option>
+    <option value="guido">Guido van Rossum (Python)</option>
+    <option value="bjarne">Bjarne Stroustrup (C++)</option>
+    <option value="brendan">Brendan Eich (JavaScript)</option>
+    <option value="john">John McCarthy (LISP)</option>
+    <option value="larry">Larry Wall (Perl)</option>
+    <option value="anders">Anders Hejlsberg (C#)</option>
+    <option value="ken">Ken Thompson (UNIX & Go)</option>
+    <option value="yukihiro">Yukihiro Matsumoto (Ruby)</option>
+</select>
+
+<div id="container">
+    <img id="inventorImage" src="" alt="Inventor Image">
+    <div id="infoBox"></div>
+</div>
+
+<script>
+function showInventor() {
+    const inventors = {
+        dennis: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/2/23/Dennis_Ritchie_2011.jpg",
+            info: "<h3>Dennis Ritchie</h3><p>Inventor of the C programming language and co-creator of UNIX. His work changed the world of systems and software development.</p>"
+        },
+        james: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/1/14/James_Gosling_2008.jpg",
+            info: "<h3>James Gosling</h3><p>Known as the 'Father of Java', he developed Java at Sun Microsystems in 1995.</p>"
+        },
+        guido: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/6/66/Guido_van_Rossum_OSCON_2006.jpg",
+            info: "<h3>Guido van Rossum</h3><p>Creator of Python, a language known for simplicity and readability.</p>"
+        },
+        bjarne: {
+            img: "https://cs.au.dk/fileadmin/_processed_/d/1/csm_Stroustrup_cb8c302fdd.png"
+            info: "<h3>Bjarne Stroustrup</h3><p>Inventor of C++, combining high-level and low-level programming features.</p>"
+        },
+        brendan: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Brendan_Eich_Mozilla_Foundation_official_photo.jpg",
+            info: "<h3>Brendan Eich</h3><p>Creator of JavaScript, the most widely used language for web development.</p>"
+        },
+        john: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/7/79/John_McCarthy_Stanford.jpg",
+            info: "<h3>John McCarthy</h3><p>Inventor of LISP and one of the founding fathers of Artificial Intelligence.</p>"
+        },
+        larry: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/6/69/Larry_Wall_YAPC_2007.jpg",
+            info: "<h3>Larry Wall</h3><p>Creator of Perl, a powerful scripting language used in system administration and web development.</p>"
+        },
+        anders: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/1/18/Anders_Hejlsberg.jpg",
+            info: "<h3>Anders Hejlsberg</h3><p>Designer of C#, widely used for .NET applications.</p>"
+        },
+        ken: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/2/2f/Ken_Thompson_%28sitting%29_and_Dennis_Ritchie_%28standing%29.jpg",
+            info: "<h3>Ken Thompson</h3><p>Co-creator of UNIX and contributor to the Go programming language.</p>"
+        },
+        yukihiro: {
+            img: "https://upload.wikimedia.org/wikipedia/commons/7/76/Yukihiro_Matsumoto.JPG",
+            info: "<h3>Yukihiro Matsumoto</h3><p>Creator of Ruby, designed for programmer happiness and simplicity.</p>"
+        }
+    };
+
+    const selected = document.getElementById("inventorSelect").value;
+
+    if (inventors[selected]) {
+        document.getElementById("inventorImage").src = inventors[selected].img;
+        document.getElementById("infoBox").innerHTML = inventors[selected].info;
+    } else {
+        document.getElementById("inventorImage").src = "";
+        document.getElementById("infoBox").innerHTML = "";
+    }
+}
+</script>
+
+</body>
+</html>
